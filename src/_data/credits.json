@@ -1,0 +1,72 @@
+{
+  "balthazar": {
+    "country": "USA",
+    "runtime": 91,
+    "source": "https://tribecafilm.com/festival/archive/our-hero-balthazar-2025"
+  },
+  "coyote-vs-acme": {
+    "country": "USA",
+    "runtime": 103,
+    "source": "https://www.bbfc.co.uk/release/coyote-vs-acme-q29sbgvjdglvbjpwwc0xmte4mde4"
+  },
+  "minotaur-the-coldest-film-at-cannes": {
+    "country": "France, Latvia, Germany",
+    "runtime": 140,
+    "source": "https://www.festival-cannes.com/en/f/minotaur/"
+  },
+  "once-upon-a-time-in-harlem": {
+    "country": "USA",
+    "runtime": 100,
+    "source": "https://www.filmlinc.org/nyff2026/films/once-upon-a-time-in-harlem/"
+  },
+  "primetime": {
+    "country": "USA",
+    "runtime": 109,
+    "source": "https://www.bbfc.co.uk/release/primetime-q29sbgvjdglvbjpwwc0xmtiwmzy1"
+  },
+  "souvenir": {
+    "country": "UK",
+    "runtime": 108,
+    "source": "https://www.filmlinc.org/nyff2021/films/the-souvenir-part-ii/"
+  },
+  "tender-loving-care": {
+    "country": "UK",
+    "runtime": 107,
+    "source": "https://www.filmlinc.org/nyff2026/films/tender-loving-care/"
+  },
+  "tony": {
+    "country": "USA",
+    "runtime": 106,
+    "source": "https://www.siff.net/cinema/in-theaters/tony"
+  },
+  "yiyi": {
+    "country": "Taiwan, Japan",
+    "runtime": 173,
+    "source": "https://www.festival-cannes.com/en/f/yi-yi/"
+  },
+  "you-can-see-everything": {
+    "country": "USA",
+    "runtime": 174,
+    "source": "https://www.filmlinc.org/nyff2026/films/you-can-see-everything/"
+  },
+  "aftersun": {
+    "country": "UK, USA",
+    "runtime": 98,
+    "source": "https://filmguide.iffigoa.org/detail/?id=5467"
+  },
+  "fahrenheit": {
+    "country": "USA",
+    "runtime": 115,
+    "source": "https://www.festival-cannes.com/en/f/fahrenheit-9-11/"
+  },
+  "minding-the-gap": {
+    "country": "USA",
+    "runtime": 93,
+    "source": "https://www.criterion.com/films/30515"
+  },
+  "the-last-temptation-of-christ": {
+    "country": "USA, Canada",
+    "runtime": 163,
+    "source": "https://www.criterion.com/films/612-the-last-temptation-of-christ"
+  }
+}

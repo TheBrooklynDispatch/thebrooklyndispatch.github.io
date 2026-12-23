@@ -17,6 +17,16 @@ layout: base.njk
       <p class="article-dek">{{ dek }}</p>
     {% endif %}
 
+    {% set film = films[page.fileSlug] %}
+    {% set details = credits[page.fileSlug] %}
+    {% if film and details %}
+      <div class="film-facts">
+        <strong>{{ film[0] }} ({{ film[1] }})</strong>
+        <span>Directed by {{ film[2] | replace("|", " and ") }}</span>
+        <span>{{ details.country }} · <a href="{{ details.source }}" aria-label="{{ details.runtime }} minutes, view film listing">{{ details.runtime }} min ↗</a></span>
+      </div>
+    {% endif %}
+
     {% if stars %}
       <a class="article-rating" aria-label="See reviews rated {{ stars }} out of 5" href="/reviews/?rating={{ stars }}">
         {% if stars == 5 %}★★★★★{% endif %}
@@ -94,30 +104,37 @@ layout: base.njk
       <a href="https://bsky.app/intent/compose?text={{ title | urlencode }}%20{{ link }}" target="_blank" rel="noopener">Bluesky</a>
       <a href="https://twitter.com/intent/tweet?url={{ link }}&amp;text={{ title | urlencode }}" target="_blank" rel="noopener">X</a>
     </div>
-    {% if whereNext %}
-      <section class="where-next">
-        <div class="eyebrow">Where Next</div>
-
+    {% set stories = collections.articles | sortByPublishedDate %}
+    {% set pairs = reading[page.fileSlug] %}
+    {% if pairs %}
+      <section class="where-next" aria-label="Related reading">
+        <h2 class="eyebrow">In conversation with</h2>
         <div class="where-next__grid">
-          {% for item in whereNext %}
-            <a class="where-next__item" href="{{ item.url or '#' }}">
-              <span class="meta-label">{{ item.type }}</span>
-
-              <strong>{{ item.title }}</strong>
-
-              {% if item.note %}
-                <span class="where-next__credit">{{ item.note }}</span>
+          {% for slug, reason in pairs %}
+            {% for story in stories %}
+              {% if story.fileSlug == slug %}
+                <a class="where-next__item" href="{{ story.url }}">
+                  <strong>{{ story.data.title }}</strong>
+                  <span class="where-next__why">{{ reason }}</span>
+                  <span class="where-next__arrow" aria-hidden="true">→</span>
+                </a>
               {% endif %}
-
-              {% if item.why %}
-                <p class="where-next__why">{{ item.why }}</p>
-              {% endif %}
-
-              <span class="where-next__arrow">→</span>
-            </a>
+            {% endfor %}
           {% endfor %}
         </div>
       </section>
     {% endif %}
+    <nav class="story-nav" aria-label="Articles by publication date">
+      {% for story in stories %}
+        {% if story.url == page.url %}
+          {% if not loop.last %}
+            <a rel="prev" href="{{ stories[loop.index].url }}">← Previous article<span>{{ stories[loop.index].data.title }}</span></a>
+          {% endif %}
+          {% if not loop.first %}
+            <a rel="next" href="{{ stories[loop.index0 - 1].url }}">Next article →<span>{{ stories[loop.index0 - 1].data.title }}</span></a>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </nav>
   </div>
 </article>

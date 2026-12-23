@@ -2466,3 +2466,20 @@ button:disabled { opacity:.35; cursor:default }
   .masthead,.home-feature__image { transition:none }
 }
 @media print { .share,.browse-tools,.filters { display:none } }
+
+.film-facts {
+  margin:22px 0 14px; display:flex; flex-wrap:wrap; gap:4px 18px;
+  font:15px/1.55 var(--sans); color:var(--muted);
+}
+.film-facts strong { color:var(--ink) }
+.film-facts a { text-decoration:underline; text-underline-offset:3px }
+.article-body .where-next { margin-top:40px }
+.article-body .where-next h2 { font:600 12px/1.4 var(--sans); letter-spacing:.12em; margin:0 }
+.article-body .where-next__item,.article-body .story-nav a { text-decoration:none }
+.where-next__item strong { line-height:1.12; letter-spacing:-.025em }
+.story-nav { margin-top:32px; border-top:1px solid var(--line); padding-top:20px; display:flex; gap:22px }
+.story-nav a { max-width:48%; font:13px/1.4 var(--sans); color:var(--muted) }
+.story-nav a[rel=next] { text-align:right; margin-left:auto }
+.story-nav span { display:block; font:18px/1.25 var(--serif); color:var(--ink); margin-top:6px }
+@media(max-width:700px) { .film-facts { display:grid } }
+@media print { .story-nav { display:none } }
