@@ -18,7 +18,7 @@ layout: base.njk
     {% endif %}
 
     {% if stars %}
-      <div class="article-rating">
+      <a class="article-rating" aria-label="See reviews rated {{ stars }} out of 5" href="/reviews/?rating={{ stars }}">
         {% if stars == 5 %}★★★★★{% endif %}
         {% if stars == 4.5 %}★★★★½{% endif %}
         {% if stars == 4 %}★★★★{% endif %}
@@ -29,7 +29,7 @@ layout: base.njk
         {% if stars == 1.5 %}★½{% endif %}
         {% if stars == 1 %}★{% endif %}
         <span class="article-rating__out-of">{{ stars }}/5</span>
-      </div>
+      </a>
     {% endif %}
 
     <div class="article-meta">
@@ -86,6 +86,14 @@ layout: base.njk
       <p>Thank you for reading.</p>
     </div>
 
+    <div class="share" aria-label="Share this article">
+      <span class="eyebrow">Share</span>
+      <button id="copy-link" aria-live="polite">Copy link</button>
+      {% set link = (site.url + page.url) | urlencode %}
+      <a href="mailto:?subject={{ title | urlencode }}&amp;body={{ link }}">Email</a>
+      <a href="https://bsky.app/intent/compose?text={{ title | urlencode }}%20{{ link }}" target="_blank" rel="noopener">Bluesky</a>
+      <a href="https://twitter.com/intent/tweet?url={{ link }}&amp;text={{ title | urlencode }}" target="_blank" rel="noopener">X</a>
+    </div>
     {% if whereNext %}
       <section class="where-next">
         <div class="eyebrow">Where Next</div>

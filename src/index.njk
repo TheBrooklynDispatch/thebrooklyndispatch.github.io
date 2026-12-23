@@ -49,7 +49,7 @@ permalink: /
   {% endif %}
 
   {% if featured.data.stars %}
-    <div class="article-rating">
+    <a class="article-rating" aria-label="See reviews rated {{ featured.data.stars }} out of 5" href="/reviews/?rating={{ featured.data.stars }}">
       {% if featured.data.stars == 5 %}★★★★★{% endif %}
       {% if featured.data.stars == 4.5 %}★★★★½{% endif %}
       {% if featured.data.stars == 4 %}★★★★{% endif %}
@@ -60,7 +60,7 @@ permalink: /
       {% if featured.data.stars == 1.5 %}★½{% endif %}
       {% if featured.data.stars == 1 %}★{% endif %}
       <span class="article-rating__out-of">{{ featured.data.stars }}/5</span>
-    </div>
+    </a>
   {% endif %}
 
   <a class="text-link" href="{{ featured.url }}">
@@ -128,7 +128,7 @@ permalink: /
         {% endif %}
 
         {% if article.data.stars %}
-          <div class="article-rating article-rating--small">
+          <a class="article-rating article-rating--small" aria-label="See reviews rated {{ article.data.stars }} out of 5" href="/reviews/?rating={{ article.data.stars }}">
             {% if article.data.stars == 5 %}★★★★★{% endif %}
             {% if article.data.stars == 4.5 %}★★★★½{% endif %}
             {% if article.data.stars == 4 %}★★★★{% endif %}
@@ -139,7 +139,7 @@ permalink: /
             {% if article.data.stars == 1.5 %}★½{% endif %}
             {% if article.data.stars == 1 %}★{% endif %}
             <span class="article-rating__out-of">{{ article.data.stars }}/5</span>
-          </div>
+          </a>
         {% endif %}
 
         <a class="text-link" href="{{ article.url }}">
@@ -159,11 +159,18 @@ permalink: /
 
 {% if writing | length > 3 %}
 
-<div class="home-writing-grid home-writing-grid--three">
+<section class="browse" aria-label="More stories" aria-roledescription="carousel">
+  <div class="browse-tools">
+    <span class="eyebrow">From the archive</span>
+    <button aria-label="Previous stories">←</button>
+    <output aria-live="polite"></output>
+    <button aria-label="Next stories">→</button>
+  </div>
+<div class="home-writing-grid home-writing-grid--three" tabindex="0" aria-label="Browse stories">
 
   {% for article in writing %}
 
-    {% if loop.index > 3 and loop.index <= 6 %}
+    {% if loop.index > 3 %}
 
       <article class="home-writing-card home-writing-card--compact">
 
@@ -197,7 +204,7 @@ permalink: /
         {% endif %}
 
         {% if article.data.stars %}
-          <div class="article-rating article-rating--small">
+          <a class="article-rating article-rating--small" aria-label="See reviews rated {{ article.data.stars }} out of 5" href="/reviews/?rating={{ article.data.stars }}">
             {% if article.data.stars == 5 %}★★★★★{% endif %}
             {% if article.data.stars == 4.5 %}★★★★½{% endif %}
             {% if article.data.stars == 4 %}★★★★{% endif %}
@@ -208,7 +215,7 @@ permalink: /
             {% if article.data.stars == 1.5 %}★½{% endif %}
             {% if article.data.stars == 1 %}★{% endif %}
             <span class="article-rating__out-of">{{ article.data.stars }}/5</span>
-          </div>
+          </a>
         {% endif %}
 
         <a class="text-link" href="{{ article.url }}">
@@ -226,14 +233,16 @@ permalink: /
 {% endif %}
 
 
+{% if writing | length > 3 %}</section>{% endif %}
 {% if latestShelf %}
+<section class="issue-band">
 
 <div class="section-heading">
 
   <div>
 
     <div class="eyebrow">
-      The Shelf
+      On the Shelf
     </div>
 
     <h2>
@@ -243,7 +252,7 @@ permalink: /
   </div>
 
   <a class="text-link" href="{{ latestShelf.url }}">
-    One film. One book. One album. One venue. View the Shelf →
+    Explore this issue →
   </a>
 
 </div>
@@ -289,6 +298,7 @@ permalink: /
 
 </div>
 
+</section>
 {% endif %}
 
 {% include "newsletter.njk" %}

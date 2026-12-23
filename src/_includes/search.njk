@@ -1,0 +1,14 @@
+<dialog id="search-panel" aria-labelledby="search-heading">
+  <form method="dialog"><button aria-label="Close search">Close ×</button></form>
+  <h2 id="search-heading">Search the Dispatch</h2>
+  <input type="search" aria-label="Search the archive" placeholder="Film, director, book or keyword" autofocus>
+  <p role="status"></p>
+  <div class="matches">
+    {% for item in collections.articles | sortByPublishedDate %}
+      <a href="{{ item.url }}" data-terms="{{ [item.data.dek, item.data.tags, films[item.fileSlug]] | join(' ') | escape }}"><small>{{ item.date | readableDate }}</small>{{ item.data.title }}</a>
+    {% endfor %}
+    {% for issue in collections.shelf | newestIssues %}
+      <a href="{{ issue.url }}" data-terms="{% for pick in issue.data.picks %}{{ pick.title | escape }} {{ pick.creator | escape }} {% endfor %}"><small>On the Shelf</small>{{ issue.data.month }} {{ issue.data.year }}</a>
+    {% endfor %}
+  </div>
+</dialog>

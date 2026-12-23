@@ -59,7 +59,7 @@ permalink: /film/
           {% endif %}
 
           {% if article.data.stars %}
-            <div class="article-rating article-rating--small">
+            <a class="article-rating article-rating--small" aria-label="See reviews rated {{ article.data.stars }} out of 5" href="/reviews/?rating={{ article.data.stars }}">
               {% if article.data.stars == 5 %}★★★★★{% endif %}
               {% if article.data.stars == 4.5 %}★★★★½{% endif %}
               {% if article.data.stars == 4 %}★★★★{% endif %}
@@ -70,7 +70,7 @@ permalink: /film/
               {% if article.data.stars == 1.5 %}★½{% endif %}
               {% if article.data.stars == 1 %}★{% endif %}
               <span class="article-rating__out-of">{{ article.data.stars }}/5</span>
-            </div>
+            </a>
           {% endif %}
 
           <a class="text-link" href="{{ article.url }}">

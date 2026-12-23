@@ -25,13 +25,27 @@ permalink: /reviews/
 
   </section>
 
-  <div class="film-grid">
+  <section class="filters" aria-label="Find a review">
+    <input type="search" aria-label="Search reviews" placeholder="Film or review title">
+    <select aria-label="Rating" data-key="rating"><option value="">All ratings</option></select>
+    <select aria-label="Film year" data-key="year"><option value="">All years</option></select>
+    <select aria-label="Director" data-key="director"><option value="">All directors</option></select>
+    <select aria-label="Genre" data-key="genre"><option value="">All genres</option></select>
+    <select aria-label="Order" id="order"><option>Newest</option><option>Highest rated</option><option>Film A–Z</option></select>
+    <button id="reset">Reset</button>
+    <div class="results"><output aria-live="polite"></output>
+      <button id="surprise">Surprise me ↗</button>
+      <button id="view" aria-pressed="false">List view</button>
+    </div>
+  </section>
+  <div class="film-grid" id="reviews">
 
     {% for article in reviews %}
 
       {% if article.data.stars %}
 
-        <article class="film-card">
+        {% set film = films[article.fileSlug] %}
+        <article class="film-card" data-film="{{ film[0] or article.data.title }}" data-year="{{ film[1] }}" data-director="{{ film[2] }}" data-genre="{{ film[3] }}" data-rating="{{ article.data.stars }}">
 
           {% if article.data.image %}
             <a href="{{ article.url }}" class="film-card__image-link">
@@ -43,7 +57,7 @@ permalink: /reviews/
           {% endif %}
 
           <div class="meta-label">
-            {{ article.data.category }} · {{ article.date | readableDate }}
+            {% if film %}{{ film[0] }} · {{ film[1] }}{% else %}{{ article.date | readableDate }}{% endif %}
           </div>
 
           <h2>
@@ -58,7 +72,7 @@ permalink: /reviews/
             </p>
           {% endif %}
 
-          <div class="article-rating article-rating--small">
+          <a class="article-rating article-rating--small" aria-label="See reviews rated {{ article.data.stars }} out of 5" href="/reviews/?rating={{ article.data.stars }}">
             {% if article.data.stars == 5 %}★★★★★{% endif %}
             {% if article.data.stars == 4.5 %}★★★★½{% endif %}
             {% if article.data.stars == 4 %}★★★★{% endif %}
@@ -69,7 +83,7 @@ permalink: /reviews/
             {% if article.data.stars == 1.5 %}★½{% endif %}
             {% if article.data.stars == 1 %}★{% endif %}
             <span class="article-rating__out-of">{{ article.data.stars }}/5</span>
-          </div>
+          </a>
 
           <a class="text-link" href="{{ article.url }}">
             Read →
