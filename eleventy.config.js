@@ -37,6 +37,15 @@ module.exports = function(eleventyConfig) {
     return [...issues].sort((a, b) => issueDate(b) - issueDate(a));
   });
 
+  eleventyConfig.addFilter("ordinal", n => {
+    const suffix = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th");
+    return n + suffix;
+  });
+  eleventyConfig.addFilter("shelfSpread", picks => {
+    const order = ["Music", "Album", "Book", "Place", "Film"];
+    return [...picks].sort((a,b) => order.indexOf(a.category) - order.indexOf(b.category));
+  });
+
   // Limit arrays
   eleventyConfig.addFilter("limit", (arr, n) => {
     return Array.isArray(arr) ? arr.slice(0, n) : [];

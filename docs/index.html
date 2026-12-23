@@ -10,7 +10,7 @@
   <meta property="og:description" content="Essays and recommendations on films, books, music and the places they lead.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://thebrooklyndispatch.com/">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261223-4">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261223-5">
   <script>
     try { if (localStorage.getItem("dispatch-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
@@ -21,11 +21,11 @@
   <div class="wrap masthead__inner">
 
     <a class="masthead__brand" href="/">
-      The Brooklyn Dispatch
+      The Brooklyn <em>Dispatch</em>
     </a>
 
     <div class="masthead__tagline">
-      Films. Books. Music.
+      <span>Brooklyn, NY</span>Films. Books. Music.
     </div>
 
     <button
@@ -45,8 +45,9 @@
       <a href="/#latest">Latest</a>
       <a href="/film/">Films</a>
       <a href="/reviews/">Reviews</a>
-      <a href="/shelf/">Shelf</a>
+      <a href="/shelf/">On the Shelf</a>
       <a href="/about/">About</a>
+      <a class="subscribe-link" href="/#newsletter">Newsletter</a>
       <button id="find" aria-label="Search the Dispatch" aria-haspopup="dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l7 7"></path></svg>
       </button>
@@ -66,11 +67,7 @@
 
 
 
-<div id="latest" class="eyebrow home-latest-label">
-  Latest
-</div>
-
-<article class="home-feature">
+<article class="home-feature" id="latest">
 
   
     <a href="/film/tender-loving-care-the-things-we-can-control/">
@@ -83,13 +80,14 @@
 
   
     <div class="meta-label">
-      Film · December 23, 2026
+      Film Review
     </div>
   
 
   <h1>
     <a href="/film/tender-loving-care-the-things-we-can-control/">
-      Tender Loving Care: The Things We Can Control
+      
+      Tender Loving Care <em>The Things We Can Control</em>
     </a>
   </h1>
 
@@ -1030,166 +1028,57 @@
 
 </section>
 
-<section class="issue-band">
-
-<div class="section-heading">
-
-  <div>
-
-    <div class="eyebrow">
-      On the Shelf
-    </div>
-
-    <h2>
-      December 2026
-    </h2>
-
+<section class="issue-band" aria-labelledby="shelf-heading">
+  <div class="shelf-banner">
+    <h2 id="shelf-heading">On the Shelf</h2>
+    <a href="/shelf/2026/december/">December 2026</a>
   </div>
-
-  <a class="text-link" href="/shelf/2026/december/">
-    Explore this issue →
-  </a>
-
-</div>
-
-<div class="home-shelf-grid">
-
-  
-
-    <a class="home-shelf-card" href="/shelf/2026/december/">
-
-      <img
-        src="/assets/images/shelf/2026/december/tenderlovingcare.jpg"
-        alt="Tender Loving Care"
-        class="home-shelf-card__image">
-
-      <span class="meta-label">
-        Film
-      </span>
-
-      <h3>
-
-        
-          <em>Tender Loving Care</em>
-        
-
-        
-          <span class="home-shelf-year">
-            (2026)
-          </span>
-        
-
-      </h3>
-
-      <span class="home-shelf-card__creator">
-        Mike Leigh
-      </span>
-
-    </a>
-
-  
-
-    <a class="home-shelf-card" href="/shelf/2026/december/">
-
-      <img
-        src="/assets/images/shelf/2026/december/glasscastle.jpg"
-        alt="The Glass Castle by Jeannette Walls"
-        class="home-shelf-card__image">
-
-      <span class="meta-label">
-        Book
-      </span>
-
-      <h3>
-
-        
-          <em>The Glass Castle</em>
-        
-
-        
-          <span class="home-shelf-year">
-            (2005)
-          </span>
-        
-
-      </h3>
-
-      <span class="home-shelf-card__creator">
-        Jeannette Walls
-      </span>
-
-    </a>
-
-  
-
-    <a class="home-shelf-card" href="/shelf/2026/december/">
-
-      <img
-        src="/assets/images/shelf/2026/december/lcd.jpg"
-        alt="LCD Soundsystem"
-        class="home-shelf-card__image">
-
-      <span class="meta-label">
-        Music
-      </span>
-
-      <h3>
-
-        
-          <em>LCD Soundsystem</em>
-        
-
-        
-          <span class="home-shelf-year">
-            (2026)
-          </span>
-        
-
-      </h3>
-
-      <span class="home-shelf-card__creator">
-        LCD Soundsystem
-      </span>
-
-    </a>
-
-  
-
-    <a class="home-shelf-card" href="/shelf/2026/december/">
-
-      <img
-        src="/assets/images/shelf/2026/december/gramercy.jpg"
-        alt="Gramercy Theatre in Manhattan"
-        class="home-shelf-card__image">
-
-      <span class="meta-label">
-        Place
-      </span>
-
-      <h3>
-
-        
-          Gramercy Theatre
-        
-
-        
-
-      </h3>
-
-      <span class="home-shelf-card__creator">
-        Manhattan, New York
-      </span>
-
-    </a>
-
-  
-
-</div>
-
+  <div class="spread">
+    
+      <a class="pick pick-music" href="/shelf/2026/december/#music">
+        <div class="pick-photo"><img loading="lazy" src="/assets/images/shelf/2026/december/lcd.jpg" alt="LCD Soundsystem"></div>
+        <div class="pick-line">
+          <span>01 &nbsp; / &nbsp; Music</span>
+          <em>Live in New York</em>
+        </div>
+        <h3>LCD Soundsystem</h3>
+      </a>
+    
+      <a class="pick pick-book" href="/shelf/2026/december/#book">
+        <div class="pick-photo"><img loading="lazy" src="/assets/images/shelf/2026/december/glasscastle.jpg" alt="The Glass Castle by Jeannette Walls"></div>
+        <div class="pick-line">
+          <span>02 &nbsp; / &nbsp; Book</span>
+          <em>Jeannette Walls</em>
+        </div>
+        <h3>The Glass Castle</h3>
+      </a>
+    
+      <a class="pick pick-place" href="/shelf/2026/december/#place">
+        <div class="pick-photo"><img loading="lazy" src="/assets/images/shelf/2026/december/gramercy.jpg" alt="Gramercy Theatre in Manhattan"></div>
+        <div class="pick-line">
+          <span>03 &nbsp; / &nbsp; Place</span>
+          <em>Manhattan, New York</em>
+        </div>
+        <h3>Gramercy Theatre</h3>
+      </a>
+    
+      <a class="pick pick-film" href="/shelf/2026/december/#film">
+        <div class="pick-photo"><img loading="lazy" src="/assets/images/shelf/2026/december/tenderlovingcare.jpg" alt="Tender Loving Care"></div>
+        <div class="pick-line">
+          <span>04 &nbsp; / &nbsp; Film</span>
+          <em>Mike Leigh</em>
+        </div>
+        <h3>Tender Loving Care</h3>
+      </a>
+    
+  </div>
+  <div class="edition-links">
+    <a href="/shelf/#archive">Browse the archive</a>
+    <a href="/shelf/2026/december/">5th Edition <span aria-hidden="true">→</span></a>
+  </div>
 </section>
 
-
-<div class="newsletter">
+<div class="newsletter" id="newsletter">
 
   <div class="eyebrow">
     Newsletter
@@ -1227,9 +1116,7 @@
   </form>
 
 </div>
-
 </div>
-
 </main>
   <footer class="site-footer">
 

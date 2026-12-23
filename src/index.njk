@@ -15,11 +15,7 @@ permalink: /
 
 {% if featured %}
 
-<div id="latest" class="eyebrow home-latest-label">
-  Latest
-</div>
-
-<article class="home-feature">
+<article class="home-feature" id="latest">
 
   {% if featured.data.image %}
     <a href="{{ featured.url }}">
@@ -32,13 +28,14 @@ permalink: /
 
   {% if featured.data.category %}
     <div class="meta-label">
-      {{ featured.data.category }} · {{ featured.date | readableDate }}
+      {{ featured.data.category }} {% if featured.data.stars %}Review{% else %}Essay{% endif %}
     </div>
   {% endif %}
 
   <h1>
     <a href="{{ featured.url }}">
-      {{ featured.data.title }}
+      {% set parts = featured.data.title.split(": ") %}
+      {{ parts[0] }} {% if parts.length > 1 %}<em>{{ parts.slice(1).join(": ") }}</em>{% endif %}
     </a>
   </h1>
 
@@ -235,73 +232,28 @@ permalink: /
 
 {% if writing | length > 3 %}</section>{% endif %}
 {% if latestShelf %}
-<section class="issue-band">
-
-<div class="section-heading">
-
-  <div>
-
-    <div class="eyebrow">
-      On the Shelf
-    </div>
-
-    <h2>
-      {{ latestShelf.data.month }} {{ latestShelf.data.year }}
-    </h2>
-
+<section class="issue-band" aria-labelledby="shelf-heading">
+  <div class="shelf-banner">
+    <h2 id="shelf-heading">On the Shelf</h2>
+    <a href="{{ latestShelf.url }}">{{ latestShelf.data.month }} {{ latestShelf.data.year }}</a>
   </div>
-
-  <a class="text-link" href="{{ latestShelf.url }}">
-    Explore this issue →
-  </a>
-
-</div>
-
-<div class="home-shelf-grid">
-
-  {% for pick in latestShelf.data.picks %}
-
-    <a class="home-shelf-card" href="{{ latestShelf.url }}">
-
-      <img
-        src="{{ pick.image }}"
-        alt="{{ pick.alt }}"
-        class="home-shelf-card__image">
-
-      <span class="meta-label">
-        {{ pick.category }}
-      </span>
-
-      <h3>
-
-        {% if pick.category != "Place" %}
-          <em>{{ pick.title }}</em>
-        {% else %}
-          {{ pick.title }}
-        {% endif %}
-
-        {% if pick.year %}
-          <span class="home-shelf-year">
-            ({{ pick.year }})
-          </span>
-        {% endif %}
-
-      </h3>
-
-      <span class="home-shelf-card__creator">
-        {{ pick.creator }}
-      </span>
-
-    </a>
-
-  {% endfor %}
-
-</div>
-
+  <div class="spread">
+    {% for pick in latestShelf.data.picks | shelfSpread %}
+      <a class="pick pick-{{ pick.category | slugify }}" href="{{ latestShelf.url }}#{{ pick.category | slugify }}">
+        <div class="pick-photo"><img loading="lazy" src="{{ pick.image }}" alt="{{ pick.alt }}"></div>
+        <div class="pick-line">
+          <span>0{{ loop.index }} &nbsp; / &nbsp; {{ pick.category }}</span>
+          <em>{% if pick.creator == pick.title %}{{ pick.role }}{% else %}{{ pick.creator }}{% endif %}</em>
+        </div>
+        <h3>{{ pick.title }}</h3>
+      </a>
+    {% endfor %}
+  </div>
+  <div class="edition-links">
+    <a href="/shelf/#archive">Browse the archive</a>
+    <a href="{{ latestShelf.url }}">{{ collections.shelf | length | ordinal }} Edition <span aria-hidden="true">→</span></a>
+  </div>
 </section>
 {% endif %}
-
 {% include "newsletter.njk" %}
-
 </div>
-

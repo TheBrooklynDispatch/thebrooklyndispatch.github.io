@@ -75,7 +75,7 @@ eleventyExcludeFromCollections: true
 </div>
 
 
-<section class="archive-section wrap">
+<section class="archive-section wrap" id="archive">
 
   <div class="section-heading">
     <h2>Archive</h2>
@@ -86,7 +86,7 @@ eleventyExcludeFromCollections: true
     {% for item in collections.shelf | newestIssues %}
 
       <a class="archive-row" href="{{ item.url }}">
-        <span>{{ item.data.month }} {{ item.data.year }}</span>
+        <span>{{ item.data.month }} {{ item.data.year }} · {{ loop.revindex | ordinal }} Edition</span>
         <span>→</span>
       </a>
 

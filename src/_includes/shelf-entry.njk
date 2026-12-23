@@ -6,6 +6,7 @@ layout: base.njk
 
   <p class="shelf-kicker">
     {{ month }} {{ year }}
+    {% for edition in collections.shelf | newestIssues %}{% if edition.url == page.url %} · {{ loop.revindex | ordinal }} Edition{% endif %}{% endfor %}
   </p>
 
   <h1>On the Shelf</h1>
@@ -21,7 +22,7 @@ layout: base.njk
 
   {% for pick in picks %}
 
-    <article class="shelf-entry-card">
+    <article class="shelf-entry-card" id="{{ pick.category | slugify }}">
 
       <div class="meta-label">
         {{ pick.category }}
