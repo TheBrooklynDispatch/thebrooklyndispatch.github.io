@@ -12,7 +12,7 @@
   <meta property="og:type" content="{% if layout == 'article.njk' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="stylesheet" href="/assets/styles.css?v=20261223-6">
-  {% if page.url == "/about/" or page.url.slice(0,7) == "/shelf/" %}<link rel="stylesheet" href="/assets/editions.css">{% endif %}
+  {% if page.url == "/about/" or page.url.slice(0,7) == "/shelf/" %}<link rel="stylesheet" href="/assets/editions.css{% if page.url == "/about/" %}?v=portrait2{% endif %}">{% endif %}
   <script>
     try { if (localStorage.getItem("dispatch-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
