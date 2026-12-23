@@ -2188,8 +2188,8 @@ article h2 {
 
 .home-writing-grid {
   display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 36px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
   align-items: start;
   width: 100%;
   margin-bottom: 90px;
@@ -2229,8 +2229,8 @@ article h2 {
   }
 
   .home-writing-grid {
-    grid-template-columns: 1fr !important;
-    gap: 48px !important;
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
 
 }
@@ -2346,48 +2346,6 @@ article h2 {
 }
 
 .home-writing-grid--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.home-writing-card--compact h3 {
-  font-size: 1.25rem;
-}
-
-.home-writing-card--compact p {
-  font-size: 0.95rem;
-}
-
-@media (max-width: 800px) {
-  .home-writing-grid--three {
-    grid-template-columns: 1fr;
-  }
-}
-
-.home-writing-grid.home-writing-grid--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.home-writing-card--compact .home-writing-card__image {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.home-writing-card--compact h3 {
-  font-size: 1.2rem;
-}
-
-.home-writing-card--compact p {
-  font-size: 0.92rem;
-}
-
-@media (max-width: 800px) {
-  .home-writing-grid.home-writing-grid--three {
-    grid-template-columns: 1fr;
-  }
-}
-
-.home-writing-grid.home-writing-grid--three {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
@@ -2409,7 +2367,7 @@ article h2 {
 }
 
 @media (max-width: 800px) {
-  .home-writing-grid.home-writing-grid--three {
+  .home-writing-grid--three {
     grid-template-columns: 1fr;
   }
 }
