@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if month and year and title == "On the Shelf" %}{% set title = title + " — " + month + " " + year %}{% set description = intro %}{% endif %}
   <title>{% if title and title != site.name %}{{ title | escape }} — {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ (description or dek or site.description) | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
@@ -11,6 +12,7 @@
   <meta property="og:type" content="{% if layout == 'article.njk' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="stylesheet" href="/assets/styles.css?v=20261223-6">
+  {% if page.url == "/about/" or page.url.slice(0,7) == "/shelf/" %}<link rel="stylesheet" href="/assets/editions.css">{% endif %}
   <script>
     try { if (localStorage.getItem("dispatch-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>

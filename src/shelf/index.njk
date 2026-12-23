@@ -1,111 +1,46 @@
 ---
 layout: base.njk
 title: On the Shelf
-description: Monthly recommendations from The Brooklyn Dispatch.
+description: A film, a book, music and a place to visit. Browse every monthly edition of On the Shelf.
 permalink: /shelf/
 eleventyExcludeFromCollections: true
 ---
-
-{% set latest = collections.shelf | newestIssues | first %}
-
-{% if latest %}
-
-<section class="shelf-intro">
-
-  <p class="shelf-kicker">
-    {{ latest.data.month }} {{ latest.data.year }}
-  </p>
-
-  <h1>On the Shelf</h1>
-
-  {% if latest.data.intro %}
-    <p class="shelf-description">
-      {{ latest.data.intro }}
-    </p>
-  {% endif %}
-
-</section>
-
-
-<div class="shelf-entry-grid">
-
-  {% for pick in latest.data.picks %}
-
-    <article class="shelf-entry-card">
-
-      <div class="meta-label">
-        {{ pick.category }}
+{% set editions = collections.shelf | newestIssues %}
+{% set latest = editions | first %}
+<div class="wrap shelf-library">
+  <header class="section-lead">
+    <div class="eyebrow">Monthly recommendations</div>
+    <h1><em>On the Shelf</em></h1>
+    <p>One film, one book, one listen and one place worth a visit.</p>
+  </header>
+  {% if latest %}
+    <section class="cover">
+      <div>
+        <a href="{{ latest.url }}" class="meta-label">Latest · {{ editions | length | ordinal }} Edition</a>
+        <h2><a href="{{ latest.url }}">{{ latest.data.month }} <em>{{ latest.data.year }}</em></a></h2>
+        <p>{{ latest.data.intro }}</p>
+        <a class="text-link" href="#archive">Browse the archive ↓</a>
       </div>
-
-      <figure>
-        <img
-          src="{{ pick.image }}"
-          alt="{{ pick.alt }}">
-      </figure>
-
-      <h2>
-
-        {% if pick.category != "Place" %}
-          <em>{{ pick.title }}</em>
-        {% else %}
-          {{ pick.title }}
-        {% endif %}
-
-        {% if pick.year %}
-          ({{ pick.year }})
-        {% endif %}
-
-      </h2>
-
-      <p class="shelf-entry-card__creator">
-        {{ pick.creator }}
-        {% if pick.role %}
-          · {{ pick.role }}
-        {% endif %}
-      </p>
-
-      <p>
-        {{ pick.description }}
-      </p>
-
-    </article>
-
-  {% endfor %}
-
+      <div class="cover-art">
+        {% for pick in latest.data.picks | shelfSpread %}
+          <a class="cover-{{ pick.category | slugify }}" href="{{ latest.url }}#{{ pick.category | slugify }}">
+            <img src="{{ pick.image }}" alt="{{ pick.title }}"><span>{{ pick.category }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+    <section id="archive" class="shelf-backlist">
+      <h2>Edition archive</h2>
+      <div class="backlist">
+        {% for issue in editions %}
+          <a href="{{ issue.url }}">
+            <img loading="lazy" src="{{ issue.data.picks[0].image }}" alt="">
+            <div class="meta-label">{{ loop.revindex | ordinal }} Edition</div>
+            <h3>{{ issue.data.month }} {{ issue.data.year }} <span>↗</span></h3>
+            <p>{% for pick in issue.data.picks %}{{ pick.title }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 </div>
-
-
-<section class="archive-section wrap" id="archive">
-
-  <div class="section-heading">
-    <h2>Archive</h2>
-  </div>
-
-  <div class="archive-list">
-
-    {% for item in collections.shelf | newestIssues %}
-
-      <a class="archive-row" href="{{ item.url }}">
-        <span>{{ item.data.month }} {{ item.data.year }} · {{ loop.revindex | ordinal }} Edition</span>
-        <span>→</span>
-      </a>
-
-    {% endfor %}
-
-  </div>
-
-</section>
-
-{% else %}
-
-<section class="section-intro wrap">
-
-  <h1>On the Shelf</h1>
-
-  <p>
-    No Shelf editions have been published yet.
-  </p>
-
-</section>
-
-{% endif %}

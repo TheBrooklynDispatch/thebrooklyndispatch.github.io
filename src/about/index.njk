@@ -1,38 +1,27 @@
 ---
 layout: base.njk
 title: About
-description: About The Brooklyn Dispatch and its contributors.
+description: Independent film criticism, festival coverage and cultural writing from Brooklyn. Meet founding editor Steve Berkowitz.
 ---
-
-<section class="contributors-section wrap">
-
-  <div class="contributors-header">
-    <div class="eyebrow">About</div>
-
-    <h1>Contributors</h1>
-  </div>
-
-
-  <article class="contributor-profile">
-
-    <img
-      src="/assets/images/editor-portrait.jpg"
-      alt="Steve Berkowitz"
-      class="contributor-profile__photo"
-    >
-
-    <div class="meta-label">
-      Founding Editor
+<div class="wrap dispatch-about">
+  <header class="section-lead">
+    <div class="eyebrow">About the publication</div>
+    <h1>The Brooklyn <em>Dispatch</em></h1>
+    <p>Steve founded The Brooklyn Dispatch as an independent home for film criticism, festival coverage and writing about the culture surrounding movies.</p>
+  </header>
+  <section class="editor">
+    <div class="portrait">
+      <img src="/assets/images/editor-portrait.jpg" alt="Steve Berkowitz">
+      <div class="contact-row">
+        <a href="mailto:Steve@TheBrooklynDispatch.com">Email Steve ↗</a>
+        <a href="https://letterboxd.com/StevieBerko96/">Letterboxd ↗</a>
+        <a href="https://x.com/bklyndispatch">X ↗</a>
+      </div>
     </div>
-
-    <h3>
-      Steve Berkowitz
-    </h3>
-
-    <div class="contributor-profile__bio">
-
-      <p>
-        Steve founded The Brooklyn Dispatch as an independent home for film criticism, festival coverage and writing about the culture surrounding movies. His interest has always been in the way films continue beyond the cinema, shaping conversations, places and everyday life.
+    <div class="prose">
+      <div class="eyebrow">Founding editor</div>
+      <h2>Steve Berkowitz</h2>
+      <p>His interest has always been in the way films continue beyond the cinema, shaping conversations, places and everyday life.
       </p>
 
       <p>
@@ -43,37 +32,21 @@ description: About The Brooklyn Dispatch and its contributors.
         When he isn't watching or writing about films, Steve can usually be found at a cinema somewhere in New York, looking through a record store or playing soccer in North Brooklyn.
       </p>
 
-    </div>
-
-    <div class="contributor-profile__links">
-
-      <a
-        href="https://letterboxd.com/StevieBerko96/"
-        target="_blank"
-        rel="noopener"
-      >
-        Letterboxd
-      </a>
-
-      <span>·</span>
-
-      <a
-        href="https://x.com/bklyndispatch"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        X
-      </a>
-
-      <span>·</span>
-
-      <a href="mailto:Steve@TheBrooklynDispatch.com">
-        Steve@TheBrooklynDispatch.com
-      </a>
 
     </div>
-
-  </article>
-
-</section>
-
+  </section>
+  <section class="first-reads">
+    <h2>Start here</h2>
+    <div class="reading-trio">
+      {% for story in collections.articles %}
+        {% if story.fileSlug in ["yiyi", "mills", "once-upon-a-time-in-harlem"] %}
+          <a href="{{ story.url }}"><img loading="lazy" src="{{ story.data.image }}" alt="">
+            <span class="meta-label">{% if story.fileSlug == "mills" %}Director profile{% elif story.fileSlug == "yiyi" %}Revisiting a film{% else %}Festival coverage{% endif %}</span>
+            <h3>{{ story.data.title }}</h3>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <a class="text-link" href="/shelf/">Explore the monthly Shelf →</a>
+  </section>
+</div>

@@ -46,6 +46,9 @@ module.exports = function(eleventyConfig) {
     return [...picks].sort((a,b) => order.indexOf(a.category) - order.indexOf(b.category));
   });
 
+  const shelfMarkdown = require("markdown-it")();
+  eleventyConfig.addFilter("shelfText", text => shelfMarkdown.render(text || ""));
+
   // Limit arrays
   eleventyConfig.addFilter("limit", (arr, n) => {
     return Array.isArray(arr) ? arr.slice(0, n) : [];

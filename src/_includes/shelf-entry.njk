@@ -1,107 +1,37 @@
 ---
 layout: base.njk
 ---
-
-<section class="shelf-intro">
-
-  <p class="shelf-kicker">
-    {{ month }} {{ year }}
-    {% for edition in collections.shelf | newestIssues %}{% if edition.url == page.url %} · {{ loop.revindex | ordinal }} Edition{% endif %}{% endfor %}
-  </p>
-
-  <h1>On the Shelf</h1>
-
-  <p class="shelf-description">
-    {{ intro }}
-  </p>
-
-</section>
-
-
-<div class="shelf-entry-grid">
-
-  {% for pick in picks %}
-
-    <article class="shelf-entry-card" id="{{ pick.category | slugify }}">
-
-      <div class="meta-label">
-        {{ pick.category }}
-      </div>
-
-      <figure>
-        <img
-          src="{{ pick.image }}"
-          alt="{{ pick.alt }}">
-      </figure>
-
-      <h2>
-        {% if pick.category != "Place" %}
-          <em>{{ pick.title }}</em>
-        {% else %}
-          {{ pick.title }}
-        {% endif %}
-
-        {% if pick.year %}
-          ({{ pick.year }})
-        {% endif %}
-      </h2>
-
-      <p class="shelf-entry-card__creator">
-        {{ pick.creator }} · {{ pick.role }}
-      </p>
-
-      <p>
-        {{ pick.description }}
-      </p>
-
-    </article>
-
-  {% endfor %}
-
-</div>
-
-
-<section class="archive-section wrap">
-
-  <div class="section-heading">
-    <h2>Archive</h2>
-  </div>
-
-  <div class="archive-list">
-
-    {% for item in collections.shelf | newestIssues %}
-
-      <a class="archive-row" href="{{ item.url }}">
-        <span>{{ item.data.month }} {{ item.data.year }}</span>
-        <span>→</span>
-      </a>
-
+{% set issues = collections.shelf | newestIssues %}
+<div class="wrap monthly">
+  <header class="section-lead" id="contents">
+    <a class="eyebrow" href="/shelf/">On the Shelf</a>
+    {% for issue in issues %}{% if issue.url == page.url %}<span class="eyebrow"> · {{ loop.revindex | ordinal }} Edition</span>{% endif %}{% endfor %}
+    <h1>{{ month }} <em>{{ year }}</em></h1>
+    <p>{{ intro }}</p>
+  </header>
+  <nav class="jump-picks" aria-label="In this edition">
+    {% for pick in picks %}
+      <a href="#{{ pick.category | slugify }}"><span class="meta-label">0{{ loop.index }} / {{ pick.category }}</span>{{ pick.title }}</a>
     {% endfor %}
-
-  </div>
-
-</section>
-
-
-<div class="edition-meta wrap">
-
-  <div>
-    <h3>Published</h3>
-    <p>{{ month }} {{ year }}</p>
-  </div>
-
-  <div>
-    <h3>Updated</h3>
-    <p>{{ lastUpdated }}</p>
-  </div>
-
-  <div>
-    <h3>Image Credits</h3>
-    <p>
-      <a href="/about/image-credits/">
-        View credits →
-      </a>
-    </p>
-  </div>
-
+  </nav>
+  {% for pick in picks %}
+    <article class="selection selection-{{ pick.category | slugify }}" id="{{ pick.category | slugify }}">
+      <figure><img src="{{ pick.image }}" alt="{{ pick.alt or pick.title }}" ></figure>
+      <div class="prose">
+        <div class="meta-label">0{{ loop.index }} &nbsp; / &nbsp; {{ pick.category }}</div>
+        <h2>{{ pick.title }}</h2>
+        <div class="byline">{% if pick.creator == pick.title %}{{ pick.role }}{% else %}{{ pick.creator }}{% if pick.role == "Brooklyn" %}, Brooklyn{% endif %}{% endif %}{% if pick.year %} · {{ pick.year }}{% endif %}</div>
+        {{ pick.description | shelfText | safe }}
+        <a class="text-link" href="#contents">Back to contents ↑</a>
+      </div>
+    </article>
+  {% endfor %}
+  <nav class="neighbours" aria-label="Browse editions">
+    {% for issue in issues %}{% if issue.url == page.url %}
+      {% if not loop.last %}{% set older = issues[loop.index] %}<a href="{{ older.url }}">← {{ older.data.month }} {{ older.data.year }}</a>{% endif %}
+      <a href="/shelf/#archive">All editions</a>
+      {% if not loop.first %}{% set newer = issues[loop.index0 - 1] %}<a href="{{ newer.url }}">{{ newer.data.month }} {{ newer.data.year }} →</a>{% endif %}
+    {% endif %}{% endfor %}
+  </nav>
+  <div class="edition-note">Updated {{ lastUpdated }} · <a href="/about/image-credits/">Image credits</a></div>
 </div>
