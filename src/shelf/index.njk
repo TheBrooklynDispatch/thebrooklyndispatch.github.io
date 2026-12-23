@@ -6,7 +6,7 @@ permalink: /shelf/
 eleventyExcludeFromCollections: true
 ---
 
-{% set latest = collections.shelf | reverse | first %}
+{% set latest = collections.shelf | newestIssues | first %}
 
 {% if latest %}
 
@@ -83,7 +83,7 @@ eleventyExcludeFromCollections: true
 
   <div class="archive-list">
 
-    {% for item in collections.shelf | reverse %}
+    {% for item in collections.shelf | newestIssues %}
 
       <a class="archive-row" href="{{ item.url }}">
         <span>{{ item.data.month }} {{ item.data.year }}</span>

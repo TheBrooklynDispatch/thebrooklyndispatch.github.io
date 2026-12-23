@@ -31,6 +31,12 @@ module.exports = function(eleventyConfig) {
   });
 
 
+  // Shelf issues have a month and year, independent of file timestamps.
+  eleventyConfig.addFilter("newestIssues", (issues) => {
+    const issueDate = ({ data }) => Date.parse(data.month + " 1, " + data.year + " UTC");
+    return [...issues].sort((a, b) => issueDate(b) - issueDate(a));
+  });
+
   // Limit arrays
   eleventyConfig.addFilter("limit", (arr, n) => {
     return Array.isArray(arr) ? arr.slice(0, n) : [];
@@ -40,6 +46,7 @@ module.exports = function(eleventyConfig) {
   // Format dates as "August 10, 2026"
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     return new Intl.DateTimeFormat("en-US", {
+      timeZone: "UTC",
       year: "numeric",
       month: "long",
       day: "numeric"

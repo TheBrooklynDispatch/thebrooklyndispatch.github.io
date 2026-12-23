@@ -6,7 +6,7 @@ permalink: /
 ---
 
 
-{% set latestShelf = collections.shelf | reverse | first %}
+{% set latestShelf = collections.shelf | newestIssues | first %}
 {% set writing = collections.articles | sortByPublishedDate %}
 {% set featured = writing | first %}
 
@@ -15,7 +15,7 @@ permalink: /
 
 {% if featured %}
 
-<div class="eyebrow home-latest-label">
+<div id="latest" class="eyebrow home-latest-label">
   Latest
 </div>
 
@@ -294,4 +294,4 @@ permalink: /
 {% include "newsletter.njk" %}
 
 </div>
-```
+
