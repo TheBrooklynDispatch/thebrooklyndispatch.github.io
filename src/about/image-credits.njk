@@ -1,129 +1,49 @@
 ---
 layout: base.njk
-title: Image Credits
+title: Image credits
+description: Photographs, film stills, posters and artwork featured in The Brooklyn Dispatch.
 ---
-<section class="page-intro">
-
-  <div class="wrap">
-
-    <h1>Credits</h1>
-
-    <p>
-      Images published by <em>The Brooklyn Dispatch</em> are either original,
-      in the public domain, or used under Creative Commons licences.
-      Attribution is provided below.
-    </p>
-
-  </div>
-
-</section>
-
-<section class="section">
-
-  <div class="wrap article-body">
-
-    <h2>On the Shelf — August 2026</h2>
-
-    <div class="credits-item">
-
-      <h3>Film</h3>
-
-      <p><strong><em>The Invite</em></strong> (2026)</p>
-
-      <p>
-        <strong>Image</strong><br>
-        Olivia Wilde at the 2026 Sundance Film Festival
-      </p>
-
-      <p>
-        <strong>Photographer</strong><br>
-        Colleen Sturtevant / WikiPortraits
-      </p>
-
-      <p>
-        <strong>Source</strong><br>
-        Wikimedia Commons
-      </p>
-
-      <p>
-        <strong>Licence</strong><br>
-        <a href="https://creativecommons.org/licenses/by/4.0/">
-          CC BY 4.0
-        </a>
-      </p>
-
+{% macro row(id, path, title, back, subject, reference) %}
+  {% set note = photos[path.split("/") | last] %}
+  {% set link = note[1] or reference %}
+  <article id="{{ id }}" class="photo-entry">
+    <a href="{{ path }}" aria-label="Open image for {{ title | escape }}"><img loading="lazy" src="{{ path }}" alt=""></a>
+    <div>
+      <h3><a href="{{ back }}">{{ title | escape }}</a></h3>
+      <p>{{ note[0] or subject }}</p>
+      {% if link %}<a class="credit-link" href="{{ link }}">{{ note[2] or "Film information" }} ↗</a>{% endif %}
+      {% if note[3] %} · <a class="credit-link" href="{% if note[3] == 'CC0' %}https://creativecommons.org/publicdomain/zero/1.0/{% else %}https://creativecommons.org/licenses/by/4.0/{% endif %}">{{ note[3] }}</a>{% endif %}
     </div>
-
-    <div class="section-divider"></div>
-
-    <div class="credits-item">
-
-      <h3>Book</h3>
-
-      <p><strong><em>Nina Simone's Gum</em></strong> (2021)</p>
-
-      <p>
-        <strong>Image</strong><br>
-        Nina Simone performing
-      </p>
-
-
-<p>
-        <strong>Source</strong><br>
-        Wikimedia Commons
-      </p>
-
-      <p>
-        <strong>Licence</strong><br>
-        Public Domain
-      </p>
-
-    </div>
-
-    <div class="section-divider"></div>
-
-    <div class="credits-item">
-
-      <h3>Album</h3>
-
-      <p><strong><em>An Insatiable High</em></strong> (1977)</p>
-
-      <p>
-        <strong>Image</strong><br>
-        Masayoshi Takanaka performing
-      </p>
-
-
-<p>
-        <strong>Source</strong><br>
-        Wikimedia Commons
-      </p>
-
-
+  </article>
+{% endmacro %}
+{% set issues = collections.shelf | newestIssues %}
+<div class="wrap photo-index">
+  <header class="section-intro">
+    <div class="eyebrow">The Brooklyn Dispatch</div>
+    <h1>Image credits</h1>
+    <p>Credits appear where known. Other links identify the film, publication, artist or venue. Select a thumbnail to see the image as published.</p>
+    <nav aria-label="Image credits">
+      <a href="#film">Film Reviews</a>
+      {% for issue in issues %}<a href="#{{ issue.data.month | slugify }}-{{ issue.data.year }}">{{ issue.data.month }} {{ issue.data.year }}</a>{% endfor %}
+      <a href="#editor">About</a>
+    </nav>
+  </header>
+  <h2 id="film">Film Reviews</h2>
+  {% for story in collections.articles | sortByPublishedDate %}
+    {% if story.data.image %}
+      {% set film = films[story.fileSlug] %}
+      {{ row("film-" + story.fileSlug, story.data.image, story.data.title, story.url, film[0] + " · Directed by " + (film[2] | replace("|", " and ")), credits[story.fileSlug].source) }}
+    {% endif %}
+  {% endfor %}
+  {% for issue in issues %}
+    {% set anchor = (issue.data.month | slugify) + "-" + issue.data.year %}
+    <h2 id="{{ anchor }}">On the Shelf · {{ issue.data.month }} {{ issue.data.year }}</h2>
+    {% for pick in issue.data.picks %}
+      {% set category = pick.category | slugify %}
+      {{ row(anchor + "-" + category, pick.image, pick.title, issue.url + "#" + category, pick.alt) }}
+    {% endfor %}
+  {% endfor %}
+  <h2>About</h2>
+  {{ row("editor", "/assets/images/editor-portrait.jpg", "Steve Berkowitz", "/about/") }}
+  <p>For credit corrections, <a class="credit-link" href="mailto:hello@thebrooklyndispatch.com">contact the editor</a>.</p>
 </div>
-
-    <div class="section-divider"></div>
-
-    <div class="credits-item">
-
-      <h3>Place</h3>
-
-      <p><strong>Warsaw, Greenpoint</strong></p>
-
-      <p>
-        <strong>Image</strong><br>
-        Exterior of Warsaw, Greenpoint
-      </p>
-
-
-<p>
-        <strong>Source</strong><br>
-        Wikimedia Commons
-      </p>
-
-
-</div>
-
-  </div>
-
-</section>

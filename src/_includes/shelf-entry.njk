@@ -16,7 +16,7 @@ layout: base.njk
   </nav>
   {% for pick in picks %}
     <article class="selection selection-{{ pick.category | slugify }}" id="{{ pick.category | slugify }}">
-      <figure><img src="{{ pick.image }}" alt="{{ pick.alt or pick.title }}" ></figure>
+      <figure><img src="{{ pick.image }}" alt="{{ pick.alt or pick.title }}"><figcaption><a class="credit-link" href="/about/image-credits/#{{ month | slugify }}-{{ year }}-{{ pick.category | slugify }}">Image credit</a></figcaption></figure>
       <div class="prose">
         <div class="meta-label">0{{ loop.index }} &nbsp; / &nbsp; {{ pick.category }}</div>
         <h2>{{ pick.title }}</h2>
@@ -33,5 +33,5 @@ layout: base.njk
       {% if not loop.first %}{% set newer = issues[loop.index0 - 1] %}<a href="{{ newer.url }}">{{ newer.data.month }} {{ newer.data.year }} →</a>{% endif %}
     {% endif %}{% endfor %}
   </nav>
-  <div class="edition-note">Updated {{ lastUpdated }} · <a href="/about/image-credits/">Image credits</a></div>
+  <div class="edition-note">Updated {{ lastUpdated }} · <a href="/about/image-credits/#{{ month | slugify }}-{{ year }}">Image credits</a></div>
 </div>

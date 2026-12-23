@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Who Gets to Name a Renaissance? — The Brooklyn Dispatch</title>
   <meta name="description" content="William Greaves’s extraordinary archive shows how history is made not from consensus, but from memory, disagreement, and the people who lived it.">
+  <link rel="icon" type="image/svg+xml" href="/assets/pigeon.svg">
+  
+  <meta property="og:image" content="https://thebrooklyndispatch.com/assets/images/articles/harlem.jpg">
   <link rel="canonical" href="https://thebrooklyndispatch.com/film/once-upon-a-time-in-harlem/">
   <meta property="og:title" content="Who Gets to Name a Renaissance?">
   <meta property="og:description" content="William Greaves’s extraordinary archive shows how history is made not from consensus, but from memory, disagreement, and the people who lived it.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://thebrooklyndispatch.com/film/once-upon-a-time-in-harlem/">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261223-6">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261223-9">
+  
   <script>
+    document.documentElement.dataset.month = new Intl.DateTimeFormat("en-US", {month:"numeric", timeZone:"America/New_York"}).format(new Date());
     try { if (localStorage.getItem("dispatch-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
 </head>
@@ -21,14 +26,27 @@
   <div class="wrap masthead__inner">
 
     <a class="masthead__brand" href="/">
-      <svg class="dispatch-pigeon" viewBox="65 210 830 580" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" aria-hidden="true" focusable="false">
+      <svg class="dispatch-pigeon" viewBox="65 165 830 625" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" aria-hidden="true" focusable="false">
   <path d="M99 592Q211 541 326 456Q395 398 500 334L472 351Q541 312 604 309L583 322Q651 290 720 245Q798 204 833 266L872 284L829 281Q811 296 785 310Q727 354 681 427L692 402Q675 464 654 489"/>
   <path d="M829 281L833 266M697 261L737 244M622 297L550 343L568 338M99 592L160 576M193 571L266 545M312 470Q287 521 85 654L136 642L110 667Q224 616 296 604L274 620Q356 577 396 596Q462 606 518 581" stroke-width="8"/>
   <circle cx="798" cy="267" r="13" fill="currentColor" stroke="none"/>
   <path d="M397 597L340 693L375 649L312 749Q279 742 272 757M312 749L359 763M310 749Q415 742 423 765M546 579Q587 589 683 663L671 692M683 663Q731 609 742 635M683 663Q718 599 726 609M683 663Q718 651 728 663"/>
+  <g class="cannes-hat" fill="currentColor">
+    <path d="M688 258Q627 212 721 197Q807 169 825 244Q751 216 688 258Z"/>
+    <path d="M735 195l-8-18"/>
+  </g>
+  <g class="winter-scarf" fill="currentColor">
+    <path d="M623 309Q666 349 727 352L708 385Q645 377 599 328Z"/>
+    <path d="M619 328Q585 392 496 390L502 414Q584 426 638 348Z"/>
+    <path d="M620 337L565 373L550 354Z"/>
+  </g>
   <g transform="rotate(-2 492 470)">
-    <path d="M500 421L648 366L659 388L532 437H658V553H491V522M523 461H657"/>
-    <path fill="currentColor" stroke="none" d="M519 416l23-9 21 19-25 9zM566 399l23-9 19 18-23 9zM614 380l24-9 17 17-22 9zM535 437h24l-16 24h-24zM581 437h24l-16 24h-24zM627 437h24l-16 24h-24z"/>
+    <g class="clapper">
+    <path d="M500 421L648 366L659 388L510 443Z"/>
+    <path fill="currentColor" stroke="none" d="M519 416l23-9 21 19-25 9zM566 399l23-9 19 18-23 9zM614 380l24-9 17 17-22 9z"/>
+    </g>
+    <path d="M500 437H658V553H491V522M523 461H657"/>
+    <path fill="currentColor" stroke="none" d="M535 437h24l-16 24h-24zM581 437h24l-16 24h-24zM627 437h24l-16 24h-24z"/>
   </g>
   <path fill="var(--paper)" d="M477 421Q546 467 578 491Q532 544 471 536L492 519Q453 541 406 525L438 496Q382 530 315 512"/>
   <path d="M287 504L279 533L311 501M342 514L391 502M454 521L474 509M532 469L555 484" stroke-width="6"/>
@@ -38,7 +56,7 @@
     </a>
 
     <div class="masthead__tagline">
-      <span>Brooklyn, NY</span>Films. Books. Music.
+      <span>Brooklyn, NY · Est. 2026</span>Films. Books. Music.
     </div>
 
     <button
@@ -56,8 +74,7 @@
       aria-label="Primary"
     >
       <a href="/#latest">Latest</a>
-      <a href="/film/">Films</a>
-      <a href="/reviews/">Reviews</a>
+      <a href="/reviews/">Film Reviews</a>
       <a href="/shelf/">On the Shelf</a>
       <a href="/about/">About</a>
       <a class="subscribe-link" href="/#newsletter">Newsletter</a>
@@ -127,8 +144,8 @@
   
 
   <div class="article-body">
-    <p><img src="/assets/images/articles/harlem.jpg" alt="Once Upon a Time in Harlem"></p>
-<p><small>Image courtesy of NEON.</small></p>
+    
+    <p><img src="/assets/images/articles/harlem.jpg" alt="Once Upon a Time in Harlem"></p><a class="credit-link" href="/about/image-credits/#film-once-upon-a-time-in-harlem">Image credit</a>
 <p>Once Upon a Time in Harlem begins with an invitation. As Duke Ellington’s “Black Beauty” plays, text welcomes us to a 1972 cocktail party at Ellington’s Harlem home, where William Greaves has assembled artists and intellectuals who helped shape what we now call the Harlem Renaissance. Soon they begin filing through the door: writers, painters, musicians, photographers and activists, dressed for the occasion and greeting people they have not seen in years. There is something almost disorienting about watching them arrive. Names that have hardened into cultural history are suddenly people again—taking off coats, finding seats, catching up with old friends. Richard Bruce Nugent eventually offers perhaps the film’s simplest expression of this divide between history and experience: “While you’re living it, it is the now.” Once Upon a Time in Harlem spends the next hundred minutes exploring the strange distance between those two things: living through a cultural moment and having someone, later, decide what it meant.</p>
 <p>Greaves’s first achievement was recognizing that the distinction mattered at all. By 1972, many of the Harlem Renaissance’s best-known figures were already gone, but Greaves gathered an extraordinary group of those who remained: Arna Bontemps, Aaron Douglas, Richard Bruce Nugent, Eubie Blake, James Van Der Zee, Romare Bearden and others. He did not arrange them behind lecterns or ask them to deliver a clean oral history. Instead, several 16mm cameras move around Ellington’s apartment as drinks are poured, conversations splinter and hands shoot into the air with another memory or correction. The effect is closer to being admitted into the room than being taught a lesson about it. Ida Mae Cullen repeatedly makes sure her late husband, the poet Countee Cullen, receives his due; other guests call out the names of absent figures they fear might otherwise slip from the record. Greaves understood that there was something worth preserving here, but crucially, he did not require the people in front of his camera to agree on what that something was.</p>
 <p>That disagreement is what makes the film more interesting than a celebration of a settled historical category. Today, “the Harlem Renaissance” arrives prepackaged: a place, a period, a collection of canonical names. Inside Ellington’s apartment, those boundaries become much less stable. The guests debate the political and economic conditions that made the movement possible, invoke figures who have been pushed toward its margins, and offer competing accounts of its beginnings and significance. Richard B. Moore stresses the political and economic ferment that preceded the artistic explosion; Arna Bontemps starts tracing a chronology through Langston Hughes, Marcus Garvey, Shuffle Along, Claude McKay and Jean Toomer. Around them, others interrupt, elaborate and object. Even the film’s visual need to identify its participants—with names and occupations appearing on screen—feels productively at odds with people who cannot be contained so neatly. A label like “Renaissance” is useful precisely because it allows later generations to recognize that something remarkable happened. But labels also impose coherence retrospectively. Greaves preserves the harder truth: the people who make a movement rarely experience themselves as entries in the chapter that will eventually be written about them.</p>
@@ -311,8 +328,8 @@
         Explore
       </div>
 
-      <a href="/film/">
-        Film
+      <a href="/reviews/">
+        Film Reviews
       </a>
 
       <a href="/shelf/">
@@ -332,6 +349,7 @@
     About
   </a>
 
+  <a href="/about/image-credits/">Image credits</a>
   <a href="mailto:hello@thebrooklyndispatch.com">
     Contact
   </a>
@@ -436,6 +454,6 @@
 </dialog>
 
   <script src="/assets/site.js?v=3"></script>
-  <script src="/assets/discovery.js"></script>
+  <script src="/assets/discovery.js?v=9"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ picks:
     creator: Olivia Wilde
     role: Director
     image: /assets/images/shelf/2026/august/2026-08-film-the-invite.jpg
-    alt: Still from The Invite
+    alt: Olivia Wilde at Sundance
     description: >
       A sharp script and uniformly excellent performances make The Invite one of the year's most enjoyable trips to the cinema. It balances tension and humour with impressive confidence, trusting its audience more often than it explains itself.
 

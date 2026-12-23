@@ -17,7 +17,7 @@ picks:
     creator: Joanna Hogg
     role: Director
     image: /assets/images/shelf/2026/november/souvenir2.jpg
-    alt: Still from The Souvenir Part II
+    alt: Poster for The Souvenir Part II
     description: >
       I think The Souvenir Part II might be the best sequel I've ever seen. What makes it so remarkable is how directly it engages with the first film, not simply continuing its story but reconsidering everything that came before it. Hogg uses filmmaking itself as a means of processing grief, memory and the strange distance between experiencing something and understanding it. In doing so, she makes the original film feel richer, even slightly different in retrospect.
 

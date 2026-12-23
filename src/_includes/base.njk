@@ -6,14 +6,18 @@
   {%- if month and year and title == "On the Shelf" %}{% set title = title + " — " + month + " " + year %}{% set description = intro %}{% endif %}
   <title>{% if title and title != site.name %}{{ title | escape }} — {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ (description or dek or site.description) | escape }}">
+  <link rel="icon" type="image/svg+xml" href="/assets/pigeon.svg">
+  {% set preview = image or (picks and picks[0].image) %}
+  {% if preview %}<meta property="og:image" content="{{ site.url }}{{ preview }}">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta property="og:title" content="{% if title and title != site.name %}{{ title | escape }}{% else %}{{ site.name }}{% endif %}">
   <meta property="og:description" content="{{ (description or dek or site.description) | escape }}">
   <meta property="og:type" content="{% if layout == 'article.njk' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261223-6">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261223-9">
   {% if page.url == "/about/" or page.url.slice(0,7) == "/shelf/" %}<link rel="stylesheet" href="/assets/editions.css{% if page.url == "/about/" %}?v=portrait2{% endif %}">{% endif %}
   <script>
+    document.documentElement.dataset.month = new Intl.DateTimeFormat("en-US", {month:"numeric", timeZone:"America/New_York"}).format(new Date());
     try { if (localStorage.getItem("dispatch-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
 </head>
@@ -24,6 +28,6 @@
   {% include "footer.njk" %}
   {% include "search.njk" %}
   <script src="/assets/site.js?v=3"></script>
-  <script src="/assets/discovery.js"></script>
+  <script src="/assets/discovery.js?v=9"></script>
 </body>
 </html>

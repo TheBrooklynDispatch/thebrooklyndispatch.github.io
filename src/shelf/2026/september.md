@@ -27,7 +27,7 @@ picks:
     creator: Nick Cave and Seán O'Hagan
     role: Authors
     image: /assets/images/shelf/2026/september/2026-09-book-Nick_Cave.jpg
-    alt: Nick Cave
+    alt: A display of Faith, Hope and Carnage
     description: >
       Warren Ellis and Nina Simone's Gum eventually led me here: an extended conversation between Nick Cave and journalist Seán O'Hagan about art, faith, grief, love, and the ways each changes over a lifetime. I went in knowing relatively little about Cave, and his music never quite clicked as I tried to listen alongside the book. The conversations did. His insistence that he has no time for cynicism has stayed with me — particularly coming from someone whose life and work have been so profoundly shaped by loss.
 

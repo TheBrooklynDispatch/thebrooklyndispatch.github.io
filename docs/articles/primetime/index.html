@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Primetime and the Cost of Becoming the Story — The Brooklyn Dispatch</title>
   <meta name="description" content="Robert Pattinson is excellent in a film more compelling in its questions about ambition than in the answers it ultimately gives.">
+  <link rel="icon" type="image/svg+xml" href="/assets/pigeon.svg">
+  
+  <meta property="og:image" content="https://thebrooklyndispatch.com/assets/images/articles/primetime.jpg">
   <link rel="canonical" href="https://thebrooklyndispatch.com/articles/primetime/">
   <meta property="og:title" content="Primetime and the Cost of Becoming the Story">
   <meta property="og:description" content="Robert Pattinson is excellent in a film more compelling in its questions about ambition than in the answers it ultimately gives.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://thebrooklyndispatch.com/articles/primetime/">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261223-6">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261223-9">
+  
   <script>
+    document.documentElement.dataset.month = new Intl.DateTimeFormat("en-US", {month:"numeric", timeZone:"America/New_York"}).format(new Date());
     try { if (localStorage.getItem("dispatch-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
 </head>
@@ -21,14 +26,27 @@
   <div class="wrap masthead__inner">
 
     <a class="masthead__brand" href="/">
-      <svg class="dispatch-pigeon" viewBox="65 210 830 580" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" aria-hidden="true" focusable="false">
+      <svg class="dispatch-pigeon" viewBox="65 165 830 625" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" aria-hidden="true" focusable="false">
   <path d="M99 592Q211 541 326 456Q395 398 500 334L472 351Q541 312 604 309L583 322Q651 290 720 245Q798 204 833 266L872 284L829 281Q811 296 785 310Q727 354 681 427L692 402Q675 464 654 489"/>
   <path d="M829 281L833 266M697 261L737 244M622 297L550 343L568 338M99 592L160 576M193 571L266 545M312 470Q287 521 85 654L136 642L110 667Q224 616 296 604L274 620Q356 577 396 596Q462 606 518 581" stroke-width="8"/>
   <circle cx="798" cy="267" r="13" fill="currentColor" stroke="none"/>
   <path d="M397 597L340 693L375 649L312 749Q279 742 272 757M312 749L359 763M310 749Q415 742 423 765M546 579Q587 589 683 663L671 692M683 663Q731 609 742 635M683 663Q718 599 726 609M683 663Q718 651 728 663"/>
+  <g class="cannes-hat" fill="currentColor">
+    <path d="M688 258Q627 212 721 197Q807 169 825 244Q751 216 688 258Z"/>
+    <path d="M735 195l-8-18"/>
+  </g>
+  <g class="winter-scarf" fill="currentColor">
+    <path d="M623 309Q666 349 727 352L708 385Q645 377 599 328Z"/>
+    <path d="M619 328Q585 392 496 390L502 414Q584 426 638 348Z"/>
+    <path d="M620 337L565 373L550 354Z"/>
+  </g>
   <g transform="rotate(-2 492 470)">
-    <path d="M500 421L648 366L659 388L532 437H658V553H491V522M523 461H657"/>
-    <path fill="currentColor" stroke="none" d="M519 416l23-9 21 19-25 9zM566 399l23-9 19 18-23 9zM614 380l24-9 17 17-22 9zM535 437h24l-16 24h-24zM581 437h24l-16 24h-24zM627 437h24l-16 24h-24z"/>
+    <g class="clapper">
+    <path d="M500 421L648 366L659 388L510 443Z"/>
+    <path fill="currentColor" stroke="none" d="M519 416l23-9 21 19-25 9zM566 399l23-9 19 18-23 9zM614 380l24-9 17 17-22 9z"/>
+    </g>
+    <path d="M500 437H658V553H491V522M523 461H657"/>
+    <path fill="currentColor" stroke="none" d="M535 437h24l-16 24h-24zM581 437h24l-16 24h-24zM627 437h24l-16 24h-24z"/>
   </g>
   <path fill="var(--paper)" d="M477 421Q546 467 578 491Q532 544 471 536L492 519Q453 541 406 525L438 496Q382 530 315 512"/>
   <path d="M287 504L279 533L311 501M342 514L391 502M454 521L474 509M532 469L555 484" stroke-width="6"/>
@@ -38,7 +56,7 @@
     </a>
 
     <div class="masthead__tagline">
-      <span>Brooklyn, NY</span>Films. Books. Music.
+      <span>Brooklyn, NY · Est. 2026</span>Films. Books. Music.
     </div>
 
     <button
@@ -56,8 +74,7 @@
       aria-label="Primary"
     >
       <a href="/#latest">Latest</a>
-      <a href="/film/">Films</a>
-      <a href="/reviews/">Reviews</a>
+      <a href="/reviews/">Film Reviews</a>
       <a href="/shelf/">On the Shelf</a>
       <a href="/about/">About</a>
       <a class="subscribe-link" href="/#newsletter">Newsletter</a>
@@ -127,7 +144,8 @@
   
 
   <div class="article-body">
-    <p><img src="/assets/images/articles/primetime.jpg" alt="Primetime"></p>
+    
+    <p><img src="/assets/images/articles/primetime.jpg" alt="Primetime"></p><a class="credit-link" href="/about/image-credits/#film-primetime">Image credit</a>
 <p><em>Primetime</em> is most interesting when it asks a question it never quite manages to answer: how much of ourselves are we willing to lose in pursuit of the thing we have decided will make us whole?</p>
 <p>The film follows that question into increasingly ugly territory. Ambition becomes fixation, professional instinct becomes moral compromise, and the distance between observing something and participating in it begins to collapse. What works is that the film never seems especially interested in excusing any of this. It is not arguing that obsession justifies cruelty, or that professional success somehow cleanses bad behavior. Instead, it is interested in the quieter and more uncomfortable process by which bad behavior gets absorbed into a larger goal. The compromises accumulate. Each one becomes easier to rationalize because there is always something further ahead worth reaching.</p>
 <p>That inevitably calls to mind <em>Nightcrawler</em> (2014), another film about a person discovering that the machinery of media rewards precisely the instincts that should make us uncomfortable. But where Dan Gilroy’s film steadily tightens its moral logic until Lou Bloom and the system around him become almost indistinguishable, <em>Primetime</em> is messier. That is sometimes to its benefit. Robert Pattinson’s character is not quite the perfectly engineered sociopath of <em>Nightcrawler</em>. He is recognizably a person who has allowed the pursuit of his work to overwhelm his sense of proportion: the familiar “not especially good man consumed by his profession” archetype, but played with enough instability that Pattinson keeps him from becoming entirely predictable.</p>
@@ -312,8 +330,8 @@
         Explore
       </div>
 
-      <a href="/film/">
-        Film
+      <a href="/reviews/">
+        Film Reviews
       </a>
 
       <a href="/shelf/">
@@ -333,6 +351,7 @@
     About
   </a>
 
+  <a href="/about/image-credits/">Image credits</a>
   <a href="mailto:hello@thebrooklyndispatch.com">
     Contact
   </a>
@@ -437,6 +456,6 @@
 </dialog>
 
   <script src="/assets/site.js?v=3"></script>
-  <script src="/assets/discovery.js"></script>
+  <script src="/assets/discovery.js?v=9"></script>
 </body>
 </html>

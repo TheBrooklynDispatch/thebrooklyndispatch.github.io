@@ -15,7 +15,7 @@ tags:
 permalink: /film/mike-mills-and-the-people-we-cannot-resolve/
 ---
 
-![Mike Mills](/assets/images/articles/mills.jpg)
+![Elle Fanning in 20th Century Women](/assets/images/articles/mills.jpg)
 
 Earlier this summer, I went to a screening of *C’mon C’mon* (2021) at the Paris Theater in New York, where Mike Mills spoke afterward about the way he works with actors. He described a process that relies heavily on improvisation and gives performers considerable autonomy, rather than asking them to hit every emotional beat exactly as written. I already liked the film, but hearing Mills talk about his process gave me a clearer way into what I find so moving about his work. Watching *20th Century Women* (2016) and *Beginners* (2010) afterward, I became more conscious of how much honesty comes from that looseness. His characters rarely feel arranged to prove something. They hesitate, contradict themselves, misunderstand what they want, and occasionally become funny at the exact moment another filmmaker might insist on profundity.
 

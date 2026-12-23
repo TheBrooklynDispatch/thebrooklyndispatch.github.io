@@ -75,7 +75,8 @@ layout: base.njk
   {% endif %}
 
   <div class="article-body">
-    {{ content | safe }}
+    {% set caption %}<a class="credit-link" href="/about/image-credits/#film-{{ page.fileSlug }}">Image credit</a>{% endset %}
+    {{ content | replace("</p>", "</p>" + caption, 1) | safe }}
 
     {% if notes %}
       <section class="article-notes">

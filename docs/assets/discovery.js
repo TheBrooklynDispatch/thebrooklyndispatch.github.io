@@ -108,7 +108,7 @@
       if (!card.hidden) count++;
     }
     grid.replaceChildren(...sorted);
-    one('.results output').textContent = count ? count + (count === 1 ? ' review' : ' reviews') : 'No matches. Try Reset.';
+    one('.results output').textContent = count ? count + (count === 1 ? ' piece' : ' pieces') : 'No matches. Try Reset.';
     surprise.disabled = !count;
     const url = new URL(location.href);
     for (const f of filters) {

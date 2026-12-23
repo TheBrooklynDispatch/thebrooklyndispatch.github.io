@@ -17,7 +17,7 @@ permalink: /film/once-upon-a-time-in-harlem/
 
 ![Once Upon a Time in Harlem](/assets/images/articles/harlem.jpg)
 
-<small>Image courtesy of NEON.</small>
+
 
 Once Upon a Time in Harlem begins with an invitation. As Duke Ellington’s “Black Beauty” plays, text welcomes us to a 1972 cocktail party at Ellington’s Harlem home, where William Greaves has assembled artists and intellectuals who helped shape what we now call the Harlem Renaissance. Soon they begin filing through the door: writers, painters, musicians, photographers and activists, dressed for the occasion and greeting people they have not seen in years. There is something almost disorienting about watching them arrive. Names that have hardened into cultural history are suddenly people again—taking off coats, finding seats, catching up with old friends. Richard Bruce Nugent eventually offers perhaps the film’s simplest expression of this divide between history and experience: “While you’re living it, it is the now.” Once Upon a Time in Harlem spends the next hundred minutes exploring the strange distance between those two things: living through a cultural moment and having someone, later, decide what it meant.
 

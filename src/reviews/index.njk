@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-title: Reviews
-description: Rated film reviews from The Brooklyn Dispatch.
+title: Film Reviews
+description: Film reviews, essays and festival coverage from The Brooklyn Dispatch.
 permalink: /reviews/
 ---
 
@@ -12,21 +12,22 @@ permalink: /reviews/
   <section class="section-intro">
 
     <div class="eyebrow">
-      Reviews
+      Cinema
     </div>
 
     <h1>
-      Reviews
+      Film Reviews
     </h1>
 
     <p>
-      Rated reviews of new releases, festival films and older films worth returning to.
+      Reviews, essays and dispatches from the festival circuit.
     </p>
 
   </section>
 
   <section class="filters" aria-label="Find a review">
     <input type="search" aria-label="Search reviews" placeholder="Film or review title">
+    <select aria-label="Format" data-key="kind"><option value="">All writing</option></select>
     <select aria-label="Rating" data-key="rating"><option value="">All ratings</option></select>
     <select aria-label="Film year" data-key="year"><option value="">All years</option></select>
     <select aria-label="Director" data-key="director"><option value="">All directors</option></select>
@@ -42,10 +43,10 @@ permalink: /reviews/
 
     {% for article in reviews %}
 
-      {% if article.data.stars %}
+      {% set kind = "Review" if article.data.stars else "Essay" %}
 
         {% set film = films[article.fileSlug] %}
-        <article class="film-card" data-film="{{ film[0] or article.data.title }}" data-year="{{ film[1] }}" data-director="{{ film[2] }}" data-genre="{{ film[3] }}" data-rating="{{ article.data.stars }}">
+        <article class="film-card" data-kind="{{ kind }}" data-film="{{ film[0] or article.data.title }}" data-year="{{ film[1] }}" data-director="{{ film[2] }}" data-genre="{{ film[3] }}" data-rating="{{ article.data.stars }}">
 
           {% if article.data.image %}
             <a href="{{ article.url }}" class="film-card__image-link">
@@ -57,7 +58,7 @@ permalink: /reviews/
           {% endif %}
 
           <div class="meta-label">
-            {% if film %}{{ film[0] }} · {{ film[1] }}{% else %}{{ article.date | readableDate }}{% endif %}
+            {{ kind }} · {% if film %}{{ film[0] }} · {{ film[1] }}{% else %}{{ article.date | readableDate }}{% endif %}
           </div>
 
           <h2>
@@ -72,6 +73,7 @@ permalink: /reviews/
             </p>
           {% endif %}
 
+          {% if article.data.stars %}
           <a class="article-rating article-rating--small" aria-label="See reviews rated {{ article.data.stars }} out of 5" href="/reviews/?rating={{ article.data.stars }}">
             {% if article.data.stars == 5 %}★★★★★{% endif %}
             {% if article.data.stars == 4.5 %}★★★★½{% endif %}
@@ -85,13 +87,12 @@ permalink: /reviews/
             <span class="article-rating__out-of">{{ article.data.stars }}/5</span>
           </a>
 
+          {% endif %}
           <a class="text-link" href="{{ article.url }}">
             Read →
           </a>
 
         </article>
-
-      {% endif %}
 
     {% endfor %}
 

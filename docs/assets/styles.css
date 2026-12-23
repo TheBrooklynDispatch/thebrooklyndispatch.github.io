@@ -2563,3 +2563,29 @@ button:disabled { opacity:.35; cursor:default }
   .masthead__brand { font-size:clamp(22px,7.6vw,30px) }
   .dispatch-pigeon { stroke-width:13 }
 }
+
+/* The masthead follows the New York calendar. */
+.cannes-hat,.winter-scarf {display:none}
+[data-month="5"] .cannes-hat,[data-month="12"] .winter-scarf {display:inline}
+@media (prefers-reduced-motion:no-preference) {
+  .clapper {transform-origin:500px 433px}
+  .masthead__brand:is(:hover,:focus-visible) .clapper,.lost svg:hover .clapper {animation:snap .46s ease-out}
+  @keyframes snap {30%,42% {transform:rotate(20deg)} 75% {transform:rotate(-3deg)}}
+}
+.lost {padding:12vh 0;text-align:center}
+.lost svg {width:min(36vw,180px);margin:0 auto 32px}
+.lost h1 {font:normal clamp(34px,5vw,72px)/1.05 var(--serif);margin:24px auto}
+.lost a,.photo-index nav a,.photo-entry h3 a:hover {text-decoration:underline;text-underline-offset:4px}
+a.credit-link,.article-body a.credit-link {display:inline-block;font:12px/1.5 var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+a.credit-link:hover,.article-body a.credit-link:hover {color:var(--ink)}
+.article-body p:has(+ .credit-link) {margin-bottom:0}
+.article-body > .credit-link {margin-bottom:24px}
+.photo-index {max-width:920px;padding-bottom:72px}
+.photo-index nav {display:flex;flex-wrap:wrap;gap:14px;font:14px var(--sans);margin-top:24px}
+.photo-index [id] {scroll-margin-top:120px}
+.photo-index h2 {font:normal clamp(26px,4vw,42px)/1.1 var(--serif);margin:52px 0 24px}
+.photo-entry {display:grid;grid-template-columns:clamp(76px,18vw,160px) 1fr;gap:5%;align-items:center;border-top:1px solid var(--line);padding:20px 0}
+.photo-entry:target,.photo-index h2:target {box-shadow:-4px 0 var(--accent);padding-left:14px}
+.photo-entry img {width:100%;height:106px;object-fit:contain}
+.photo-entry h3 {font:normal clamp(20px,3vw,27px)/1.15 var(--serif);margin:0}
+.photo-entry p {font:14px/1.4 var(--sans);margin:6px 0 0}
