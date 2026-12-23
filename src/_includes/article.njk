@@ -74,7 +74,7 @@ layout: base.njk
     </figure>
   {% endif %}
 
-  <div class="article-body">
+  <div class="article-body{% if not stars and (content | striptags | wordcount) >= 500 %} feature-essay{% endif %}">
     {% set caption %}<a class="credit-link" href="/about/image-credits/#film-{{ page.fileSlug }}">Image credit</a>{% endset %}
     {{ content | replace("</p>", "</p>" + caption, 1) | safe }}
 

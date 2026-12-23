@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Film Reviews
+title: Film
 description: Film reviews, essays and festival coverage from The Brooklyn Dispatch.
 permalink: /reviews/
 ---
@@ -11,12 +11,10 @@ permalink: /reviews/
 
   <section class="section-intro">
 
-    <div class="eyebrow">
-      Cinema
-    </div>
+
 
     <h1>
-      Film Reviews
+      Film
     </h1>
 
     <p>
@@ -25,13 +23,28 @@ permalink: /reviews/
 
   </section>
 
-  <section class="filters" aria-label="Find a review">
-    <input type="search" aria-label="Search reviews" placeholder="Film or review title">
-    <select aria-label="Format" data-key="kind"><option value="">All writing</option></select>
-    <select aria-label="Rating" data-key="rating"><option value="">All ratings</option></select>
-    <select aria-label="Film year" data-key="year"><option value="">All years</option></select>
-    <select aria-label="Director" data-key="director"><option value="">All directors</option></select>
-    <select aria-label="Genre" data-key="genre"><option value="">All genres</option></select>
+  <section class="filters" aria-label="Find film writing">
+    <input type="search" aria-label="Search film writing" placeholder="Film or article title">
+    <details class="facet" data-key="kind">
+      <summary>All writing</summary>
+      <div class="choices" role="group" aria-label="Format"></div>
+    </details>
+    <details class="facet" data-key="rating">
+      <summary>All ratings</summary>
+      <div class="choices" role="group" aria-label="Rating"></div>
+    </details>
+    <details class="facet" data-key="year">
+      <summary>All years</summary>
+      <div class="choices" role="group" aria-label="Film year"></div>
+    </details>
+    <details class="facet" data-key="director">
+      <summary>All directors</summary>
+      <div class="choices" role="group" aria-label="Director"></div>
+    </details>
+    <details class="facet" data-key="genre">
+      <summary>All genres</summary>
+      <div class="choices" role="group" aria-label="Genre"></div>
+    </details>
     <select aria-label="Order" id="order"><option>Newest</option><option>Highest rated</option><option>Film A–Z</option></select>
     <button id="reset">Reset</button>
     <div class="results"><output aria-live="polite"></output>

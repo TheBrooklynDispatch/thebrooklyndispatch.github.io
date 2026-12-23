@@ -7,14 +7,24 @@
   <title>{% if title and title != site.name %}{{ title | escape }} — {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ (description or dek or site.description) | escape }}">
   <link rel="icon" type="image/svg+xml" href="/assets/pigeon.svg">
-  {% set preview = image or (picks and picks[0].image) %}
-  {% if preview %}<meta property="og:image" content="{{ site.url }}{{ preview }}">{% endif %}
+  {% set card = page.fileSlug | shareCard if layout == 'article.njk' else "" %}
+  {% set preview = card or image or (picks and picks[0].image) %}
+  {% if preview %}
+    <meta property="og:image" content="{{ site.url }}{{ preview }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ site.url }}{{ preview }}">
+    {% if card %}
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="{{ title | escape }} — {{ site.name }}">
+    {% endif %}
+  {% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta property="og:title" content="{% if title and title != site.name %}{{ title | escape }}{% else %}{{ site.name }}{% endif %}">
   <meta property="og:description" content="{{ (description or dek or site.description) | escape }}">
   <meta property="og:type" content="{% if layout == 'article.njk' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261223-9">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261223-11">
   {% if page.url == "/about/" or page.url.slice(0,7) == "/shelf/" %}<link rel="stylesheet" href="/assets/editions.css{% if page.url == "/about/" %}?v=portrait2{% endif %}">{% endif %}
   <script>
     document.documentElement.dataset.month = new Intl.DateTimeFormat("en-US", {month:"numeric", timeZone:"America/New_York"}).format(new Date());
@@ -28,6 +38,6 @@
   {% include "footer.njk" %}
   {% include "search.njk" %}
   <script src="/assets/site.js?v=3"></script>
-  <script src="/assets/discovery.js?v=9"></script>
+  <script src="/assets/discovery.js?v=11"></script>
 </body>
 </html>

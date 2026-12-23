@@ -2589,3 +2589,33 @@ a.credit-link:hover,.article-body a.credit-link:hover {color:var(--ink)}
 .photo-entry img {width:100%;height:106px;object-fit:contain}
 .photo-entry h3 {font:normal clamp(20px,3vw,27px)/1.15 var(--serif);margin:0}
 .photo-entry p {font:14px/1.4 var(--sans);margin:6px 0 0}
+
+#theme {display:inline-grid;place-items:center;min-width:32px;min-height:32px}
+#theme .sun,[data-theme="dark"] #theme .moon {display:none}
+[data-theme="dark"] #theme .sun {display:inline}
+.facet {position:relative;flex:1 1 auto;min-width:0;max-width:100%}
+.facet summary {cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);font:16px var(--sans);overflow-wrap:anywhere}
+.facet summary::-webkit-details-marker {display:none}
+.facet summary::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 3px 0;flex:none}
+.facet[open] summary::after {transform:rotate(225deg);margin-top:3px}
+.facet.active summary,.facet[open] summary {color:var(--accent);border-color:currentColor}
+.choices {position:absolute;top:100%;left:0;z-index:12;background:var(--paper);padding:6px;border:1px solid var(--line);box-shadow:0 8px 22px #0001;min-width:100%;width:max-content;max-height:min(320px,45vh);overflow:auto;overscroll-behavior:contain}
+.facet:is([data-key="director"],[data-key="genre"]) .choices {right:0;left:auto}
+.choices label {display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px}
+.choices label:is(:hover,:focus-within) {background:var(--band)}
+.filters .choices input {flex:none;accent-color:var(--accent);width:16px;height:16px;margin:0;padding:0}
+@media(max-width:850px){
+  .filters > input[type="search"] {flex-basis:100%}
+  .facet {flex:1 1 44%}
+  .facet[open] {flex-basis:100%}
+  .facet .choices {position:static;width:100%;box-shadow:none}
+}
+.feature-essay > .credit-link + p::first-letter {float:left;color:var(--accent);font:3.35em/.84 var(--serif);margin:.08em .09em 0 0}
+.home-writing-card > a:first-child,.film-card__image-link {overflow:hidden}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .home-writing-card__image,.film-card__image {transition:transform .55s ease}
+  .home-writing-card > a:first-child:hover img,.film-card__image-link:hover img {transform:scale(1.025)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-feature > a:hover img {transform:none}
+}

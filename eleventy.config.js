@@ -1,5 +1,10 @@
 module.exports = function(eleventyConfig) {
 
+  eleventyConfig.addFilter("shareCard", slug => {
+    const path = "/assets/cards/" + slug + ".jpg";
+    return require("node:fs").existsSync("src" + path) ? path : "";
+  });
+
   // Copy static files directly into the built site
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });

@@ -23,12 +23,12 @@ description: Photographs, film stills, posters and artwork featured in The Brook
     <h1>Image credits</h1>
     <p>Credits appear where known. Other links identify the film, publication, artist or venue. Select a thumbnail to see the image as published.</p>
     <nav aria-label="Image credits">
-      <a href="#film">Film Reviews</a>
+      <a href="#film">Film</a>
       {% for issue in issues %}<a href="#{{ issue.data.month | slugify }}-{{ issue.data.year }}">{{ issue.data.month }} {{ issue.data.year }}</a>{% endfor %}
       <a href="#editor">About</a>
     </nav>
   </header>
-  <h2 id="film">Film Reviews</h2>
+  <h2 id="film">Film</h2>
   {% for story in collections.articles | sortByPublishedDate %}
     {% if story.data.image %}
       {% set film = films[story.fileSlug] %}

@@ -14,7 +14,7 @@
   const root = document.documentElement;
   function showTheme() {
     theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-    theme.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+    theme.title = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   }
   showTheme();
   theme.onclick = () => {
@@ -93,18 +93,49 @@
     const key = filter.dataset.key;
     const values = [...new Set(cards.flatMap(card => card.dataset[key].split('|')))].filter(Boolean);
     values.sort((a,b) => ['year','rating'].includes(key) ? b-a : a.localeCompare(b));
-    for (const value of values) filter.add(new Option(value + (key === 'rating' ? ' ★' : ''), value));
-    const param = new URLSearchParams(location.search).get(key);
-    if (values.includes(param)) filter.value = param;
+    const summary = filter.querySelector('summary');
+    const defaultLabel = summary.textContent;
+    const choices = filter.querySelector('.choices');
+    const selected = new URLSearchParams(location.search).getAll(key);
+    for (const value of values) {
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.value = value;
+      box.checked = selected.includes(value);
+      label.append(box, value + (key === 'rating' ? ' ★' : ''));
+      choices.append(label);
+    }
+    filter.refresh = () => {
+      const checked = [...choices.querySelectorAll(':checked')];
+      filter.selected = checked.map(box => box.value);
+      summary.textContent = checked.length === 0 ? defaultLabel :
+        checked.length === 1 ? checked[0].parentElement.textContent :
+        choices.getAttribute('aria-label') + ' (' + checked.length + ')';
+      filter.classList.toggle('active', checked.length > 0);
+    };
+    filter.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        filter.open = false;
+        summary.focus();
+      }
+    });
+    filter.addEventListener('focusout', e => {
+      if (e.relatedTarget && !filter.contains(e.relatedTarget)) filter.open = false;
+    });
   }
+  document.addEventListener('click', e => {
+    for (const f of filters) if (!f.contains(e.target)) f.open = false;
+  });
   function update() {
+    for (const f of filters) f.refresh();
     const sorted = cards.slice();
     if (order.selectedIndex === 1) sorted.sort((a,b) => b.dataset.rating - a.dataset.rating);
     if (order.selectedIndex === 2) sorted.sort((a,b) => a.dataset.film.localeCompare(b.dataset.film));
     let count = 0;
     for (const card of sorted) {
       card.hidden = !matches(query.value, card.textContent + ' ' + card.dataset.director) ||
-        filters.some(f => f.value && !card.dataset[f.dataset.key].split('|').includes(f.value));
+        filters.some(f => f.selected.length && !card.dataset[f.dataset.key].split('|').some(v => f.selected.includes(v)));
       if (!card.hidden) count++;
     }
     grid.replaceChildren(...sorted);
@@ -112,8 +143,8 @@
     surprise.disabled = !count;
     const url = new URL(location.href);
     for (const f of filters) {
-      if (f.value) url.searchParams.set(f.dataset.key, f.value);
-      else url.searchParams.delete(f.dataset.key);
+      url.searchParams.delete(f.dataset.key);
+      for (const value of f.selected) url.searchParams.append(f.dataset.key, value);
     }
     history.replaceState(null, '', url);
   }
@@ -121,7 +152,8 @@
   for (const el of [...filters, order]) el.onchange = update;
   one('#reset').onclick = () => {
     query.value = '';
-    for (const el of [...filters, order]) el.selectedIndex = 0;
+    order.selectedIndex = 0;
+    for (const box of document.querySelectorAll('.choices input')) box.checked = false;
     update();
   };
   one('#view').onclick = e => {
